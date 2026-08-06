@@ -1,0 +1,9 @@
+{
+  "name": "moona-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern storefront with cart and Telegram order delivery",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

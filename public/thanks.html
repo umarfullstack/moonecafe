@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank you — Moona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="thanks-page">
+      <div class="thanks-shell">
+        <section class="thanks-card">
+          <p class="eyebrow">Order received</p>
+          <h1>Thank you for your order!</h1>
+          <p>Your request is now being processed. We will contact you shortly and send the details to our Telegram channel if the bot is configured.</p>
+          <div class="thanks-details">
+            <div><span>Order ID</span><strong id="order-id">—</strong></div>
+            <div><span>Status</span><strong id="telegram-status">Pending</strong></div>
+          </div>
+          <a class="cta" href="/">Back to store</a>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      document.getElementById('order-id').textContent = params.get('orderId') || '—';
+      const telegramConfigured = params.get('telegramConfigured') === '1';
+      document.getElementById('telegram-status').textContent = telegramConfigured ? 'Telegram ready' : 'Telegram pending';
+    </script>
+  </body>
+</html>

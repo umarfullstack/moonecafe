@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moona Café & Gifts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar">
+        <a class="brand" href="#">
+          <span class="logo-mark">M</span>
+          <span class="brand-text">
+            <strong>MOONA</strong>
+            <small data-i18n="brand.tag">Café · Desserts · Gifts</small>
+          </span>
+        </a>
+
+        <div class="nav-controls">
+          <div class="nav-links">
+            <a href="#menu" data-i18n="nav.menu">Menu</a>
+            <a href="#orders" data-i18n="nav.order">Order</a>
+            <a href="#about" data-i18n="nav.about">About</a>
+          </div>
+
+          <div class="lang-switcher" aria-label="Language switcher">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="uz">UZ</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Stylish local storefront</p>
+          <h1 data-i18n="hero.title">Warm coffee, signature pastries, and gift-ready treats.</h1>
+          <p class="hero-text" data-i18n="hero.text">
+            A polished digital shop for a modern café that mixes coffee, desserts, and small gifts in one smooth order experience.
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="#orders" data-i18n="hero.cta">Start order</a>
+            <span class="mini-badge" data-i18n="hero.badge">Pickup · Delivery · Telegram</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3 data-i18n="hero.cardTitle">Fast order flow</h3>
+          <ul>
+            <li data-i18n="hero.card1">Choose your favorite coffee or dessert</li>
+            <li data-i18n="hero.card2">Add items to the cart with one tap</li>
+            <li data-i18n="hero.card3">Send the order straight to Telegram</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about" class="info-section">
+        <div>
+          <p class="eyebrow" data-i18n="about.eyebrow">Why this works well</p>
+          <h2 data-i18n="about.title">Made for cafés and small stores that run through Instagram and Telegram.</h2>
+          <p data-i18n="about.text">
+            The experience feels premium, but it stays simple for customers who want a quick order without opening many chats.
+          </p>
+        </div>
+        <div class="stats">
+          <div><strong>24/7</strong><span data-i18n="about.stat1">online presence</span></div>
+          <div><strong>Telegram</strong><span data-i18n="about.stat2">instant orders</span></div>
+          <div><strong>Mobile</strong><span data-i18n="about.stat3">ready layout</span></div>
+        </div>
+      </section>
+
+      <section id="menu" class="menu-section">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="menu.eyebrow">Popular picks</p>
+          <h2 data-i18n="menu.title">Choose your favorites</h2>
+        </div>
+
+        <div class="category-bar" aria-label="Menu categories">
+          <button class="filter-chip active" data-category="all" data-i18n-category="menu.categories.all">All</button>
+          <button class="filter-chip" data-category="drinks" data-i18n-category="menu.categories.drinks">Drinks</button>
+          <button class="filter-chip" data-category="snacks" data-i18n-category="menu.categories.snacks">Snacks</button>
+          <button class="filter-chip" data-category="sweets" data-i18n-category="menu.categories.sweets">Sweets</button>
+          <button class="filter-chip" data-category="gifts" data-i18n-category="menu.categories.gifts">Gifts</button>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <section id="orders" class="order-section">
+        <div class="cart-card">
+          <div class="section-heading compact">
+            <p class="eyebrow" data-i18n="cart.eyebrow">Your basket</p>
+            <h2 data-i18n="cart.title">Order summary</h2>
+          </div>
+          <div id="cart-toast" class="cart-toast" role="status" aria-live="polite"></div>
+          <div id="cart-items" class="cart-items"></div>
+          <div class="cart-total">
+            <span data-i18n="cart.total">Total</span>
+            <strong id="cart-total">UZS 0</strong>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="checkout-card">
+          <div class="section-heading compact">
+            <p class="eyebrow" data-i18n="form.eyebrow">Checkout</p>
+            <h2 data-i18n="form.title">Customer details</h2>
+          </div>
+
+          <label>
+            <span data-i18n="form.name">Name</span>
+            <input type="text" name="customerName" required data-i18n-placeholder="form.namePlaceholder" placeholder="Azizbek" />
+          </label>
+          <label>
+            <span data-i18n="form.phone">Phone</span>
+            <input type="tel" name="phone" required data-i18n-placeholder="form.phonePlaceholder" placeholder="+998 99 123 45 67" />
+          </label>
+          <label>
+            <span data-i18n="form.address">Address</span>
+            <input type="text" name="address" required data-i18n-placeholder="form.addressPlaceholder" placeholder="Yunusobod, 12/3" />
+          </label>
+          <label>
+            <span data-i18n="form.delivery">Delivery type</span>
+            <select name="pickupType">
+              <option value="Pickup" data-i18n-option="form.pickupOption">Pickup</option>
+              <option value="Delivery" data-i18n-option="form.deliveryOption">Delivery</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="form.payment">Payment method</span>
+            <select name="paymentMethod">
+              <option value="Cash" data-i18n-option="form.cashOption">Cash</option>
+              <option value="Card" data-i18n-option="form.cardOption">Card</option>
+              <option value="Payme" data-i18n-option="form.paymeOption">Payme</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="form.comment">Comment</span>
+            <textarea name="comment" data-i18n-placeholder="form.commentPlaceholder" placeholder="Extra sugar, gift wrapping, etc."></textarea>
+          </label>
+          <button type="submit" class="cta full" data-i18n="form.submit">Send order</button>
+          <div id="order-confirmation" class="order-confirmation" hidden></div>
+          <p id="form-message" class="form-message"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
